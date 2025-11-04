@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأكاديمية الفيلسوف الصغير</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #007bff, #00b4d8);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+    }
+    .login-container {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      width: 350px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+    h1 { color: #007bff; margin-bottom: 10px; font-size: 26px; }
+    .role-selector { display: flex; justify-content: space-around; margin-bottom: 20px; }
+    .role-selector button {
+      background: #e9ecef; border: none; padding: 10px 20px;
+      border-radius: 10px; cursor: pointer; transition: 0.3s; font-weight: bold;
+    }
+    .role-selector button.active { background: #007bff; color: white; }
+    .form-group { margin-bottom: 15px; text-align: right; }
+    label { display: block; margin-bottom: 5px; color: #333; font-weight: 600; }
+    input {
+      width: 100%; padding: 10px; border: 1px solid #ccc;
+      border-radius: 10px; font-size: 14px;
+    }
+    button.login-btn {
+      background: #007bff; color: white; border: none;
+      width: 100%; padding: 12px; border-radius: 10px;
+      cursor: pointer; font-size: 16px; transition: 0.3s;
+    }
+    button.login-btn:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h1>الأكاديمية الفيلسوف الصغير</h1>
+    <p>تسجيل الدخول إلى المنصة التعليمية</p>
+
+    <div class="role-selector">
+      <button id="studentBtn" class="active">تلميذ</button>
+      <button id="teacherBtn">أستاذ</button>
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني" required />
+      </div>
+      <div class="form-group">
+        <label for="password">كلمة السر</label>
+        <input type="password" id="password" placeholder="أدخل كلمة السر" required />
+      </div>
+      <button type="submit" class="login-btn">تسجيل الدخول</button>
+    </form>
+  </div>
+
+  <script>
+    const studentBtn = document.getElementById('studentBtn');
+    const teacherBtn = document.getElementById('teacherBtn');
+    const loginForm = document.getElementById('loginForm');
+    let role = "student"; // القيمة الافتراضية
+
+    // 🔹 تغيير الدور (تلميذ أو أستاذ)
+    studentBtn.addEventListener('click', () => {
+      role = "student";
+      studentBtn.classList.add('active');
+      teacherBtn.classList.remove('active');
+    });
+    teacherBtn.addEventListener('click', () => {
+      role = "teacher";
+      teacherBtn.classList.add('active');
+      studentBtn.classList.remove('active');
+    });
+
+    // 🔹 عند تسجيل الدخول
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      // حفظ البيانات في localStorage
+      localStorage.setItem("userRole", role);
+      localStorage.setItem("userEmail", email);
+
+      // تحويل حسب الدور
+      if (role === "student") {
+        window.location.href = "student.html";
+      } else {
+        window.location.href = "teacher.html";
+      }
+    });
+
+    // 🔹 التحقق عند الدخول للصفحة (هل المستخدم مسجل مسبقًا؟)
+    window.onload = () => {
+      const savedRole = localStorage.getItem("userRole");
+      if (savedRole === "student") {
+        window.location.href = "student.html";
+      } else if (savedRole === "teacher") {
+        window.location.href = "teacher.html";
+      }
+    };
+  </script>
+</body>
+</html>
